@@ -31,9 +31,14 @@ use android_logger::Config;
 use log::LevelFilter;
 
 fn init_android_logger() {
+    let level = if cfg!(debug_assertions) {
+        LevelFilter::Debug
+    } else {
+        LevelFilter::Info
+    };
     android_logger::init_once(
         Config::default()
-            .with_max_level(LevelFilter::Trace)
+            .with_max_level(level)
             .with_tag("nfscrs_jni"),
     );
 }

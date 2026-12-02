@@ -10,7 +10,7 @@ crate-type = ["cdylib"]
 [dependencies]
 android_logger = "0.15.1"
 jni = "0.21.1"
-log = "0.4.29"
 nfscrs = {path = "../nfscrs"}
 thiserror = "2.0.12"
-tracing = { version = "0.1.43", features = ["log", "log-always"] }
+log = { version = "0.4.29", features = ["max_level_debug", "release_max_level_info"] }
+tracing = { version = "0.1", features = ["log", "max_level_debug", "release_max_level_info"] }
